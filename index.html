@@ -3,10 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <title>Canvas 2d</title>
-    <style></style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas class="my-canvas"></canvas>
+    <div class="controls">
+        <button class="btn" type="button" id="draw">D</button>
+        <button class="btn" type="button" id="erase">E</button>
+        <button class="btn" type="button" id="undo">↺</button>
+        <button class="btn" type="button" id="clean">C</button>
+    </div>
+    <div class="content">
+        <header class="editor-header">
+            <div class="size">
+                <span> min </span>
+                <input type="range" min="1" max="10" value="5" id="size">
+                <span> max </span>
+            </div>
+            <div class="color">
+                <span>color</span>
+                <input type="color" id="color" value="#000000">
+            </div>
+        </header>
+        <canvas class="my-canvas"></canvas>
+    </div>
     <script src="index.js"></script>
 </body>
 </html>

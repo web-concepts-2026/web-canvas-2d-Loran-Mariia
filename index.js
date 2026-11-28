@@ -9,23 +9,26 @@ ctx.lineWidth = 4;
 ctx.strokeStyle = "red"
 ctx.lineCap = "round"
 
-
-let lastX = undefined;
-let lastY = undefined;
+ const prevState = {
+     lastX : undefined,
+     lastY : undefined
+ }
 
 function onDraw(x, y) {
-    ctx.beginPath();
-    ctx.moveTo(lastX, lastY);
-    ctx.lineTo(x, y);
-    ctx.stroke()
-
-    lastX = x;
-    lastY = y;
-}
+     if (prevState.lastX !== undefined && prevState.lastY !== undefined) {
+         ctx.beginPath();
+         ctx.moveTo(prevState.lastX, prevState.lastY);
+         ctx.lineTo(x,y);
+         ctx.stroke();
+         //ctx.closePath();
+     }
+     prevState.lastX = x;
+     prevState.lastY = y;
+ }
 
 function onIdle(x, y) {
-    lastX = x;
-    lastY = y;
+    prevState.lastX = x;
+    prevState.lastY = y;
 }
 
 const stateMachine = state(onDraw, onIdle)
@@ -36,10 +39,6 @@ canvas.addEventListener("mousemove", function (event) {
 canvas.addEventListener("mousedown", function (event) {
     stateMachine.next(event)
 });
-canvas.addEventListener("mouseup", function (event) {
-    stateMachine.next(event)
-});
-
 window.addEventListener("mouseup", function (event) {
     stateMachine.next(event)
 });
