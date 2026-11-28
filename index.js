@@ -1,6 +1,6 @@
 
 const canvas = document.querySelector(".my-canvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d",{ willReadFrequently: true });
 
 const width = ctx.canvas.width = 480;
 const height = ctx.canvas.height = 320;
@@ -136,8 +136,7 @@ function Undo(){
 function drawStamp(x,y){
 
     ctx.beginPath();
+    // ctx.strokeText("★", x, y);
     ctx.arc(x, y, 45, 0,Math.PI *2)
-    // ctx.lineTo(x+5, y+10);
-    // ctx.lineTo(x+50, y+50);
     ctx.stroke();
 }
