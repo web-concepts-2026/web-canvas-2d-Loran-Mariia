@@ -2,8 +2,8 @@
 const canvas = document.querySelector(".my-canvas");
 const ctx = canvas.getContext("2d");
 
-ctx.canvas.width = 480;
-ctx.canvas.height = 320;
+const width = ctx.canvas.width = 480;
+const height = ctx.canvas.height = 320;
 
 const draw = document.getElementById("draw")
 const erase = document.getElementById("erase")
@@ -13,9 +13,9 @@ const clean = document.getElementById("clean")
 const size = document.getElementById("size")
 const color = document.getElementById("color")
 
-// ctx.lineWidth = 4;
-// ctx.strokeStyle = "red"
-// ctx.lineCap = "round"
+const save = []
+ctx.getImageData(0,0 ,width, height);
+ctx.lineCap = "round"
 
  const prevState = {
      lastX : undefined,
@@ -60,6 +60,23 @@ color.addEventListener("input", function (event) {
     ctx.strokeStyle = event.target.value;
 });
 
+draw.addEventListener("click", function (event) {
+    ctx.globalCompositeOperation = "source-over";
+});
+
+erase.addEventListener("click", function (event) {
+    ctx.globalCompositeOperation = "destination-out";
+});
+
+clean.addEventListener("click", function (event) {
+    save.push(ctx.getImageData(0, 0, width, height));
+    ctx.clearRect(0,0 ,width, height);
+});
+
+undo.addEventListener("click", function (event) {
+    Undo();
+});
+
 
 function state(onDraw, onIdle) {
     const STATE = {
@@ -87,9 +104,18 @@ function state(onDraw, onIdle) {
                 case "mousedown":
                     if (currentState === STATE.IDLE) {
                         currentState = STATE.DRAW;
+                        save.push(ctx.getImageData(0, 0, width, height));
                     }
                     break;
             }
         }
+    }
+}
+
+
+function Undo(){
+    if (save.length >0 ){
+        const prevSt = save.pop();
+        ctx.putImageData(prevSt,0,0 );
     }
 }
