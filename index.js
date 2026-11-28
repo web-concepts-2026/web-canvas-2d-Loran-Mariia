@@ -1,13 +1,21 @@
-console.log('Happy developing ✨')
+
 const canvas = document.querySelector(".my-canvas");
 const ctx = canvas.getContext("2d");
 
 ctx.canvas.width = 480;
 ctx.canvas.height = 320;
 
-ctx.lineWidth = 4;
-ctx.strokeStyle = "red"
-ctx.lineCap = "round"
+const draw = document.getElementById("draw")
+const erase = document.getElementById("erase")
+const undo = document.getElementById("undo")
+const clean = document.getElementById("clean")
+
+const size = document.getElementById("size")
+const color = document.getElementById("color")
+
+// ctx.lineWidth = 4;
+// ctx.strokeStyle = "red"
+// ctx.lineCap = "round"
 
  const prevState = {
      lastX : undefined,
@@ -42,6 +50,16 @@ canvas.addEventListener("mousedown", function (event) {
 window.addEventListener("mouseup", function (event) {
     stateMachine.next(event)
 });
+
+
+size.addEventListener("input", function (event) {
+    ctx.lineWidth = event.target.valueAsNumber;
+});
+
+color.addEventListener("input", function (event) {
+    ctx.strokeStyle = event.target.value;
+});
+
 
 function state(onDraw, onIdle) {
     const STATE = {
